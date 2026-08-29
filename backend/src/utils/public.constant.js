@@ -1,0 +1,8 @@
+export const TASK_CONSTANTS = {
+  PENDING: "PENDING",
+  IN_PROGRESS: "IN_PROGRESS",
+  COMPLETED: "COMPLETED"
+}
+export const TOKEN_TYPE = {
+  LOGIN: 'login'
+}
