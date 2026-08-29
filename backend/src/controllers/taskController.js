@@ -1,4 +1,4 @@
-import { TaskHandler } from "../handlers/Taskhandler.js";
+import { TaskHandler } from "../handlers/taskHandler.js";
 
 export const taskController = {
   createTask: async (req, res, next) => {

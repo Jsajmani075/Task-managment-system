@@ -1,12 +1,7 @@
 import Redis from 'ioredis'
 import { ENV } from '../config/app.config.js'
 
-const connectionOptions = {
-  host: ENV.REDIS_HOST,
-  port: ENV.REDIS_PORT,
-}
-
-const client = new Redis(connectionOptions)
+const client = new Redis(ENV.REDIS_URL)
 
 export const getCache = async (key) => {
   const data = await client.get(key);

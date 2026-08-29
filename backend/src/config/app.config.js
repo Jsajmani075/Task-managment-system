@@ -8,5 +8,7 @@ export const ENV = {
   DATABASE_URL: process.env.DATABASE_URL,
   REDIS_HOST: process.env.REDIS_HOST,
   REDIS_PORT: process.env.REDIS_PORT,
-  SEED_USER_PASSWORD:process.env.SEED_USER_PASSWORD
+  SEED_USER_PASSWORD:process.env.SEED_USER_PASSWORD,
+  NODE_ENV:process.env.NODE_ENV,
+  REDIS_URL:process.env.REDIS_URL
 }

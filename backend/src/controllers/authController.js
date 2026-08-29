@@ -1,5 +1,5 @@
 import { ENV } from "../config/app.config.js";
-import { AuthHandler } from "../handlers/AuthHandler.js";
+import { AuthHandler } from "../handlers/authHandler.js";
 
 export const authController = {
   userRegister: async (req, res, next) => {
@@ -19,9 +19,9 @@ export const authController = {
       const result = await AuthHandler.userLogin(req.body);
       res.cookie("accessToken", result.accessToken, {
         httpOnly: true,
-        // secure: ENV.NODE_ENV === "production",
-        secure: false,
-        sameSite: "lax",
+        secure: ENV.NODE_ENV === "production",
+        // secure: false,
+        sameSite: "none",
         maxAge: 60 * 60 * 1000
       });
       res.status(200).json({
