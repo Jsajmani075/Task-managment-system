@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import Navbar from "../components/layout/Navbar";
 import TaskFilters from "../components/tasks/TaskFilters";
 import TaskList from "../components/tasks/TaskList";
+import Pagination from "../components/common/Pagination";
 import Loader from "../components/common/Loader";
 import ErrorMessage from "../components/common/ErrorMessage";
 
@@ -23,6 +24,9 @@ const Dashboard = () => {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
 
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -31,7 +35,7 @@ const Dashboard = () => {
       setLoading(true);
       setError("");
 
-      const params = {};
+      const params = { pageNo: page };
 
       if (search.trim()) {
         params.title = search.trim();
@@ -43,11 +47,17 @@ const Dashboard = () => {
 
       const response = await getTasks(params);
       setTasks(response.data?.tasks || []);
+      setTotalPages(response.data?.totalPages ?? 1);
     } catch (error) {
       setError(getErrorMessage(error));
     } finally {
       setLoading(false);
     }
+  }, [search, status, page]);
+
+  // Reset to page 1 whenever filters change
+  useEffect(() => {
+    setPage(1);
   }, [search, status]);
 
   useEffect(() => {
@@ -140,17 +150,25 @@ const Dashboard = () => {
             onRetry={loadTasks}
           />
         ) : (
-          <TaskList
-            tasks={tasks}
-            onEdit={(id) =>
-              navigate(`/tasks/${id}/edit`)
-            }
-            onView={(id) =>
-              navigate(`/tasks/${id}`)
-            }
-            onDelete={handleDelete}
-            onComplete={handleComplete}
-          />
+          <>
+            <TaskList
+              tasks={tasks}
+              onEdit={(id) =>
+                navigate(`/tasks/${id}/edit`)
+              }
+              onView={(id) =>
+                navigate(`/tasks/${id}`)
+              }
+              onDelete={handleDelete}
+              onComplete={handleComplete}
+            />
+
+            <Pagination
+              currentPage={page}
+              totalPages={totalPages}
+              onPageChange={setPage}
+            />
+          </>
         )}
       </main>
     </div>
